@@ -35,7 +35,8 @@ jobs:
       - name: Run ESLint
         run: ./node_modules/eslint/bin/eslint.js .
           --format @microsoft/eslint-formatter-sarif
-          --output-file eslint-results.sarif
+          | jq 'del(.runs[].results[] | select((.suppressions // []) | length > 0))'
+          > eslint-results.sarif
         continue-on-error: true
 
       - name: Upload analysis results to GitHub
